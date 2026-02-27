@@ -1,0 +1,449 @@
+.course-detail-page { min-height: calc(100vh - 64px); background: #f8fafc; }
+
+.cd-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+  padding: 60px 0;
+}
+
+.cd-hero-content {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  align-items: start;
+}
+
+.cd-hero-left { color: white; }
+
+.cd-category {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.cd-hero-left h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 16px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.cd-description {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+
+.cd-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+.cd-rating-display { display: flex; align-items: center; gap: 6px; }
+.cd-rating-num { font-size: 20px; font-weight: 800; color: #fbbf24; }
+.cd-rating-count { font-size: 13px; color: rgba(255,255,255,0.65); }
+.cd-divider { color: rgba(255,255,255,0.3); }
+
+.cd-teacher-info { display: flex; align-items: center; gap: 14px; }
+
+.cd-teacher-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cd-teacher-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.cd-teacher-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; }
+.cd-teacher-name { font-size: 15px; font-weight: 600; color: white; }
+.cd-teacher-link { color: rgba(165,180,252,0.9); text-decoration: none; transition: color 0.15s; }
+.cd-teacher-link:hover { color: white; text-decoration: underline; }
+
+/* Course tags in hero */
+.cd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.cd-tag-chip {
+  display: inline-block;
+  padding: 3px 11px;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* About the Instructor card */
+.cd-instructor-card { margin-top: 0; }
+
+.cd-instructor-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.cd-instructor-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cd-instructor-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.cd-instructor-details { flex: 1; }
+
+.cd-instructor-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+  display: block;
+  margin-bottom: 8px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a.cd-instructor-name:hover { color: #667eea; }
+
+.cd-instructor-bio {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.cd-instructor-btn { margin-top: 4px; }
+
+.cd-hero-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 84px;
+}
+
+.cd-thumbnail { width: 100%; height: 200px; object-fit: cover; }
+
+.cd-thumbnail-placeholder {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  opacity: 0.5;
+}
+
+.cd-card-body { padding: 24px; }
+
+.cd-progress { margin-bottom: 16px; }
+.cd-progress-label { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; margin-bottom: 8px; }
+
+.cd-course-details {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.cd-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.cd-detail-item:last-child { border-bottom: none; }
+
+/* Body */
+.cd-body { padding-top: 32px; padding-bottom: 60px; }
+
+.cd-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.cd-tab {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #64748b;
+  position: relative;
+  bottom: -2px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cd-tab:hover { color: #1e293b; }
+.cd-tab-active { color: #667eea; border-bottom-color: #667eea; }
+
+.cd-tab-badge {
+  background: #667eea;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+/* Lessons */
+.lessons-list { display: flex; flex-direction: column; gap: 2px; }
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.lesson-item:hover { background: #f8fafc; }
+
+.lesson-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #667eea;
+  flex-shrink: 0;
+}
+
+.lesson-info { flex: 1; }
+.lesson-info h4 { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 2px; }
+.lesson-duration { font-size: 12px; color: #64748b; }
+.lesson-badges { display: flex; gap: 6px; }
+
+/* Tests */
+.tests-list { display: flex; flex-direction: column; gap: 12px; }
+
+.test-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.test-icon { font-size: 24px; }
+.test-item div { flex: 1; }
+.test-item h4 { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+.test-item p { font-size: 13px; color: #64748b; }
+
+/* Reviews */
+.review-form { display: flex; flex-direction: column; gap: 12px; }
+.review-rating-picker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.review-rating-picker label { font-size: 14px; font-weight: 600; color: #374151; }
+.review-rating-label { font-size: 13px; font-weight: 600; color: #f59e0b; }
+.stars-interactive { display: inline-flex; gap: 2px; }
+
+/* Rating summary with breakdown bars */
+.cd-rating-summary {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cd-rating-overall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 80px;
+}
+
+.cd-rating-big {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.cd-rating-total { font-size: 13px; color: #64748b; }
+
+.cd-rating-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.cd-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.cd-bar-label { color: #94a3b8; min-width: 30px; text-align: right; font-weight: 600; }
+
+.cd-bar-track {
+  flex: 1;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.cd-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #f59e0b, #fbbf24);
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+.cd-bar-count { color: #64748b; min-width: 20px; font-weight: 600; }
+
+.reviews-list { display: flex; flex-direction: column; gap: 20px; margin-top: 16px; }
+
+.review-item {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.review-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.review-header-info { flex: 1; }
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.review-name { font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 3px; }
+.review-date { font-size: 12px; color: #94a3b8; white-space: nowrap; }
+.review-text { font-size: 14px; color: #475569; line-height: 1.65; }
+
+/* Clickable lesson / test items */
+.lesson-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  transition: background 0.15s, transform 0.15s;
+}
+.lesson-item-link:hover {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  transform: translateX(4px);
+}
+.lesson-item-link:hover h4 { color: #6366f1; }
+
+.test-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.test-item-link:hover {
+  background: #fefce8;
+  border-color: #fde68a;
+  transform: translateX(4px);
+}
+.test-item-link:hover h4 { color: #d97706; }
+
+/* Teacher/owner controls */
+.cd-owner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.cd-owner-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+/* Certificate link in enrolled card */
+.cd-cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #10b981;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+.cd-cert-link:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .cd-hero-content { grid-template-columns: 1fr; }
+  .cd-hero-card { position: static; }
+  .cd-hero-left h1 { font-size: 24px; }
+}

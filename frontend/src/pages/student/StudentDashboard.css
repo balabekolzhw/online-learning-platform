@@ -1,0 +1,143 @@
+.student-dashboard { min-height: calc(100vh - 64px); background: #f8fafc; padding-bottom: 60px; }
+
+.dashboard-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 0;
+  margin-bottom: 32px;
+}
+
+.dashboard-hero h1 { font-size: 28px; font-weight: 800; color: white; margin-bottom: 6px; }
+.dashboard-hero p { color: rgba(255,255,255,0.8); font-size: 15px; }
+
+.sd-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sd-progress-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.sd-ring-label {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.enrolled-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.enrolled-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.enrolled-card:hover { box-shadow: 0 10px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+.enrolled-card-header { position: relative; height: 140px; background: linear-gradient(135deg, #667eea, #764ba2); }
+
+.enrolled-thumb { width: 100%; height: 100%; object-fit: cover; }
+
+.enrolled-thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.enrolled-badge { position: absolute; top: 10px; right: 10px; }
+
+.enrolled-card-body { padding: 18px; }
+.enrolled-card-body h3 { font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 6px; line-height: 1.4; }
+.enrolled-teacher { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+.enrolled-teacher-link { color: #667eea; text-decoration: none; font-weight: 500; }
+.enrolled-teacher-link:hover { text-decoration: underline; }
+
+.enrolled-progress { margin-bottom: 10px; }
+.enrolled-progress-header { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; margin-bottom: 6px; }
+.enrolled-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; margin-bottom: 12px; }
+
+/* Tab filter */
+.sd-tabs {
+  display: flex;
+  gap: 0.25rem;
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 0.25rem;
+  margin-bottom: 1.25rem;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+.sd-tab {
+  padding: 0.45rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.sd-tab:hover { color: #1e293b; }
+.sd-tab-active { background: white; color: #6366f1; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.sd-tab-count {
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+.sd-tab-active .sd-tab-count { background: rgba(99,102,241,0.12); color: #6366f1; }
+
+/* Completed card styling */
+.enrolled-card-done { border-color: rgba(16,185,129,0.25); }
+.enrolled-card-done .enrolled-card-header { background: linear-gradient(135deg, #059669, #10b981); }
+.progress-fill-done { background: linear-gradient(to right, #10b981, #059669) !important; }
+
+/* Actions area */
+.enrolled-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+.btn-block { display: block; width: 100%; text-align: center; }
+
+.btn-unenroll {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  text-align: center;
+  width: 100%;
+  transition: color 0.15s;
+}
+.btn-unenroll:hover { color: #ef4444; }
+.btn-unenroll:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.badge-sm { font-size: 0.65rem !important; padding: 0.15rem 0.5rem !important; }
+.badge-primary { background: rgba(99,102,241,0.1); color: #6366f1; }

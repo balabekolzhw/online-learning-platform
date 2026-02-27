@@ -1,0 +1,447 @@
+.course-analytics {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.ca-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+  padding: 2rem 0;
+  color: white;
+}
+
+.ca-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #a5b4fc;
+  margin-bottom: 1rem;
+}
+
+.ca-breadcrumb a {
+  color: #a5b4fc;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.ca-breadcrumb a:hover { color: white; }
+.ca-breadcrumb span:last-child { color: white; }
+
+.ca-hero h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.ca-course-name {
+  color: #c4b5fd;
+  font-size: 1rem;
+}
+
+/* Stats Grid */
+.ca-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.ca-stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #f1f5f9;
+}
+
+.ca-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ca-stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+.ca-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+/* Distribution */
+.ca-distribution {
+  margin-bottom: 1.5rem;
+}
+
+.ca-distribution h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+.ca-dist-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ca-dist-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ca-dist-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.ca-dist-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ca-dist-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+  min-width: 2px;
+}
+
+.ca-dist-count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Table */
+.ca-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ca-table-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ca-table-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ca-search {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 200px;
+}
+.ca-search:focus { border-color: #6366f1; }
+
+.ca-sort {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  cursor: pointer;
+}
+
+.ca-export-btn {
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.ca-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+}
+
+.ca-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.ca-table th {
+  background: #f8fafc;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ca-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #374151;
+}
+
+.ca-table tbody tr:last-child td { border-bottom: none; }
+.ca-table tbody tr:hover { background: #f8fafc; }
+
+.ca-student-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ca-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.ca-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ca-student-name {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.1rem;
+}
+
+.ca-student-email {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Progress bar in table */
+.ca-progress-cell { min-width: 160px; }
+
+.ca-progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ca-progress-bar::before {
+  content: '';
+  flex: 1;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Using pseudo-element approach won't work for dynamic width, use actual div */
+.ca-progress-bar {
+  height: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 140px;
+}
+
+.ca-progress-fill {
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 3px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: width 0.4s ease;
+}
+
+/* Override: make progress bar a proper container */
+.ca-progress-bar {
+  position: relative;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  flex: 1;
+  min-width: 80px;
+  margin-right: 0.5rem;
+}
+
+.ca-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.4s ease;
+}
+
+.ca-progress-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Progress cell wrapper */
+.ca-progress-cell {
+  min-width: 160px;
+}
+
+.ca-progress-cell > .ca-progress-bar {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+  height: auto;
+  background: transparent;
+}
+
+/* Re-doing progress bar cleanly */
+.ca-pb-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 140px;
+}
+
+.ca-pb-track {
+  flex: 1;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ca-pb-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.4s ease;
+}
+
+.ca-pb-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ca-lessons-cell {
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+
+.ca-date-cell {
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Status badges */
+.ca-status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ca-status-done {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ca-status-active {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ca-status-idle {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* Back row */
+.ca-back-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+}
+
+@media (max-width: 900px) {
+  .ca-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ca-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .ca-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ca-table-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ca-search { width: 100%; }
+
+  .ca-back-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
