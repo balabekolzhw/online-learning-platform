@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { body, validationResult } = require('express-validator');
 const User = require('../models/User');
+const logger = require('../config/logger');
 
 // Register
 router.post('/register',
@@ -42,9 +43,10 @@ router.post('/register',
         { expiresIn: '24h' }
       );
 
+      logger.info('User registered', { userId: user._id, email, role });
       res.status(201).json({ user: user.toJSON(), token });
     } catch (error) {
-      console.error('Register error:', error);
+      logger.error('Register error', { error: error.message });
       res.status(500).json({ error: 'Server error' });
     }
   }
@@ -81,9 +83,10 @@ router.post('/login',
         { expiresIn: '24h' }
       );
 
+      logger.info('User logged in', { userId: user._id, email, role: user.role });
       res.json({ user: user.toJSON(), token });
     } catch (error) {
-      console.error('Login error:', error);
+      logger.error('Login error', { error: error.message });
       res.status(500).json({ error: 'Server error' });
     }
   }

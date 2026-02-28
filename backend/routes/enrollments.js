@@ -4,6 +4,7 @@ const Enrollment = require('../models/Enrollment');
 const Course = require('../models/Course');
 const Lesson = require('../models/Lesson');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const logger = require('../config/logger');
 
 // Enroll in course
 router.post('/', authenticateToken, authorizeRoles('student'), async (req, res) => {
@@ -23,9 +24,10 @@ router.post('/', authenticateToken, authorizeRoles('student'), async (req, res) 
       course: course_id
     });
 
+    logger.info('Student enrolled', { userId: req.user.id, courseId: course_id });
     res.status(201).json(enrollment.toJSON());
   } catch (error) {
-    console.error('Enrollment error:', error);
+    logger.error('Enrollment error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -59,7 +61,7 @@ router.get('/my-courses', authenticateToken, authorizeRoles('student'), async (r
 
     res.json(result);
   } catch (error) {
-    console.error('Get enrolled courses error:', error);
+    logger.error('Get enrolled courses error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -77,7 +79,7 @@ router.get('/check/:course_id', authenticateToken, async (req, res) => {
       enrollment: enrollment ? enrollment.toJSON() : null
     });
   } catch (error) {
-    console.error('Check enrollment error:', error);
+    logger.error('Check enrollment error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -96,7 +98,7 @@ router.put('/:course_id/progress', authenticateToken, authorizeRoles('student'),
 
     res.json(enrollment.toJSON());
   } catch (error) {
-    console.error('Update progress error:', error);
+    logger.error('Update progress error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -109,9 +111,10 @@ router.delete('/:course_id', authenticateToken, authorizeRoles('student'), async
       course: req.params.course_id
     });
     if (!result) return res.status(404).json({ error: 'Enrollment not found' });
+    logger.info('Student unenrolled', { userId: req.user.id, courseId: req.params.course_id });
     res.json({ message: 'Unenrolled successfully' });
   } catch (error) {
-    console.error('Unenroll error:', error);
+    logger.error('Unenroll error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });

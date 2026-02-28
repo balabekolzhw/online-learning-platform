@@ -6,6 +6,7 @@ const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const TestResult = require('../models/TestResult');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const logger = require('../config/logger');
 
 // Get all users (admin only)
 router.get('/', authenticateToken, authorizeRoles('admin'), async (req, res) => {
@@ -13,7 +14,7 @@ router.get('/', authenticateToken, authorizeRoles('admin'), async (req, res) => 
     const users = await User.find().sort({ createdAt: -1 });
     res.json(users.map(u => u.toJSON()));
   } catch (error) {
-    console.error('Get users error:', error);
+    logger.error('Get users error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -25,7 +26,7 @@ router.get('/profile', authenticateToken, async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found' });
     res.json(user.toJSON());
   } catch (error) {
-    console.error('Get profile error:', error);
+    logger.error('Get profile error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -54,9 +55,10 @@ router.put('/profile', authenticateToken, async (req, res) => {
     }
 
     await user.save();
+    logger.info('Profile updated', { userId: req.user.id });
     res.json(user.toJSON());
   } catch (error) {
-    console.error('Update profile error:', error);
+    logger.error('Update profile error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -106,7 +108,7 @@ router.get('/stats', authenticateToken, async (req, res) => {
 
     res.json(stats);
   } catch (error) {
-    console.error('Get stats error:', error);
+    logger.error('Get stats error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -134,7 +136,7 @@ router.get('/:id/public', async (req, res) => {
       studentCount: studentList.length
     });
   } catch (error) {
-    console.error('Public profile error:', error);
+    logger.error('Public profile error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -143,9 +145,10 @@ router.get('/:id/public', async (req, res) => {
 router.delete('/:id', authenticateToken, authorizeRoles('admin'), async (req, res) => {
   try {
     await User.findByIdAndDelete(req.params.id);
+    logger.info('User deleted', { deletedUserId: req.params.id, adminId: req.user.id });
     res.json({ message: 'User deleted successfully' });
   } catch (error) {
-    console.error('Delete user error:', error);
+    logger.error('Delete user error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -160,9 +163,10 @@ router.put('/:id/role', authenticateToken, authorizeRoles('admin'), async (req, 
   try {
     const user = await User.findByIdAndUpdate(req.params.id, { role }, { new: true });
     if (!user) return res.status(404).json({ error: 'User not found' });
+    logger.info('User role changed', { userId: req.params.id, newRole: role, adminId: req.user.id });
     res.json(user.toJSON());
   } catch (error) {
-    console.error('Change role error:', error);
+    logger.error('Change role error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });

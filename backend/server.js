@@ -1,7 +1,9 @@
 const express = require('express');
 const cors = require('cors');
+const morgan = require('morgan');
 require('dotenv').config();
 const connectDB = require('./config/database');
+const logger = require('./config/logger');
 
 const app = express();
 
@@ -15,6 +17,11 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// HTTP request logging (morgan -> winston)
+app.use(morgan(':method :url :status :response-time ms', {
+  stream: { write: (message) => logger.info(message.trim(), { type: 'http' }) }
+}));
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
@@ -31,18 +38,20 @@ app.get('/api/health', (req, res) => {
 
 // Error handling
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  logger.error('Unhandled error', { error: err.message, stack: err.stack, url: req.originalUrl });
   res.status(500).json({ error: 'Something went wrong!' });
 });
 
 // 404
 app.use((req, res) => {
+  logger.warn('Route not found', { method: req.method, url: req.originalUrl });
   res.status(404).json({ error: 'Route not found' });
 });
 
 const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, () => {
+  logger.info(`Server started on port ${PORT}`, { env: process.env.NODE_ENV || 'development' });
   console.log(`
 ╔═══════════════════════════════════════════════════════════╗
 ║                                                           ║

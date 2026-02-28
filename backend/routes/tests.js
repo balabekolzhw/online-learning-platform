@@ -5,6 +5,7 @@ const TestResult = require('../models/TestResult');
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const logger = require('../config/logger');
 
 // Create test
 router.post('/', authenticateToken, authorizeRoles('teacher', 'admin'), async (req, res) => {
@@ -33,9 +34,10 @@ router.post('/', authenticateToken, authorizeRoles('teacher', 'admin'), async (r
       }))
     });
 
+    logger.info('Test created', { testId: test._id, courseId: course_id, title });
     res.status(201).json(test.toJSON());
   } catch (error) {
-    console.error('Create test error:', error);
+    logger.error('Create test error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -56,7 +58,7 @@ router.get('/:id', authenticateToken, async (req, res) => {
 
     res.json({ ...test, id: test._id, questions });
   } catch (error) {
-    console.error('Get test error:', error);
+    logger.error('Get test error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -127,6 +129,7 @@ router.post('/:id/submit', authenticateToken, authorizeRoles('student'), async (
       };
     });
 
+    logger.info('Test submitted', { testId: req.params.id, userId: req.user.id, score: totalScore, maxScore, percentage: result.percentage, passed });
     res.json({
       score: totalScore,
       max_score: maxScore,
@@ -137,7 +140,7 @@ router.post('/:id/submit', authenticateToken, authorizeRoles('student'), async (
       feedback
     });
   } catch (error) {
-    console.error('Submit test error:', error);
+    logger.error('Submit test error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -168,7 +171,7 @@ router.put('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), async 
     await test.save();
     res.json(test.toJSON());
   } catch (error) {
-    console.error('Update test error:', error);
+    logger.error('Update test error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -184,9 +187,10 @@ router.delete('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), asy
     }
 
     await Test.findByIdAndDelete(req.params.id);
+    logger.info('Test deleted', { testId: req.params.id });
     res.json({ message: 'Test deleted successfully' });
   } catch (error) {
-    console.error('Delete test error:', error);
+    logger.error('Delete test error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -204,7 +208,7 @@ router.get('/:id/results', authenticateToken, async (req, res) => {
 
     res.json(results.map(r => ({ ...r, id: r._id, test_title: r.test ? r.test.title : '' })));
   } catch (error) {
-    console.error('Get test results error:', error);
+    logger.error('Get test results error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -219,7 +223,7 @@ router.get('/:id/all-results', authenticateToken, authorizeRoles('teacher', 'adm
 
     res.json(results.map(r => ({ ...r, id: r._id })));
   } catch (error) {
-    console.error('Get all results error:', error);
+    logger.error('Get all results error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });

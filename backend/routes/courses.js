@@ -6,6 +6,7 @@ const Lesson = require('../models/Lesson');
 const User = require('../models/User');
 const Test = require('../models/Test');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const logger = require('../config/logger');
 
 // Get all courses with search/filter (public; admins see all incl. drafts)
 router.get('/', async (req, res) => {
@@ -59,7 +60,7 @@ router.get('/', async (req, res) => {
 
     res.json(enriched);
   } catch (error) {
-    console.error('Get courses error:', error);
+    logger.error('Get courses error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -82,7 +83,7 @@ router.get('/teacher/my-courses', authenticateToken, authorizeRoles('teacher', '
 
     res.json(enriched);
   } catch (error) {
-    console.error('Get teacher courses error:', error);
+    logger.error('Get teacher courses error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -116,7 +117,7 @@ router.get('/:id', async (req, res) => {
       tests: tests.map(t => ({ ...t, id: t._id }))
     });
   } catch (error) {
-    console.error('Get course error:', error);
+    logger.error('Get course error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -137,9 +138,10 @@ router.post('/', authenticateToken, authorizeRoles('teacher', 'admin'), async (r
     });
 
     await course.populate('teacher', 'full_name email');
+    logger.info('Course created', { courseId: course._id, title, teacherId: req.user.id });
     res.status(201).json(course.toJSON());
   } catch (error) {
-    console.error('Create course error:', error);
+    logger.error('Create course error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -166,7 +168,7 @@ router.put('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), async 
 
     res.json(course.toJSON());
   } catch (error) {
-    console.error('Update course error:', error);
+    logger.error('Update course error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -188,7 +190,7 @@ router.put('/:id/publish', authenticateToken, authorizeRoles('teacher', 'admin')
       message: course.isPublished ? 'Course published' : 'Course moved to draft'
     });
   } catch (error) {
-    console.error('Toggle publish error:', error);
+    logger.error('Toggle publish error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -208,9 +210,10 @@ router.delete('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), asy
     await Test.deleteMany({ course: req.params.id });
     await Enrollment.deleteMany({ course: req.params.id });
 
+    logger.info('Course deleted', { courseId: req.params.id, userId: req.user.id });
     res.json({ message: 'Course deleted successfully' });
   } catch (error) {
-    console.error('Delete course error:', error);
+    logger.error('Delete course error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -243,9 +246,10 @@ router.post('/:id/rate', authenticateToken, authorizeRoles('student'), async (re
     course.updateAverageRating();
     await course.save();
 
+    logger.info('Course rated', { courseId: req.params.id, rating, userId: req.user.id, avgRating: course.averageRating });
     res.json({ message: 'Rating submitted', averageRating: course.averageRating });
   } catch (error) {
-    console.error('Rate course error:', error);
+    logger.error('Rate course error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -290,7 +294,7 @@ router.get('/:id/students', authenticateToken, authorizeRoles('teacher', 'admin'
 
     res.json({ students: result, total: result.length, totalLessons });
   } catch (error) {
-    console.error('Get course students error:', error);
+    logger.error('Get course students error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });

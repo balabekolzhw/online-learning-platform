@@ -4,6 +4,7 @@ const Lesson = require('../models/Lesson');
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const { authenticateToken, authorizeRoles } = require('../middleware/auth');
+const logger = require('../config/logger');
 
 // Create lesson
 router.post('/', authenticateToken, authorizeRoles('teacher', 'admin'), async (req, res) => {
@@ -26,9 +27,10 @@ router.post('/', authenticateToken, authorizeRoles('teacher', 'admin'), async (r
       duration: duration || 0
     });
 
+    logger.info('Lesson created', { lessonId: lesson._id, courseId: course_id, title });
     res.status(201).json(lesson.toJSON());
   } catch (error) {
-    console.error('Create lesson error:', error);
+    logger.error('Create lesson error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -54,7 +56,7 @@ router.put('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), async 
 
     res.json(lesson.toJSON());
   } catch (error) {
-    console.error('Update lesson error:', error);
+    logger.error('Update lesson error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -70,9 +72,10 @@ router.delete('/:id', authenticateToken, authorizeRoles('teacher', 'admin'), asy
     }
 
     await Lesson.findByIdAndDelete(req.params.id);
+    logger.info('Lesson deleted', { lessonId: req.params.id });
     res.json({ message: 'Lesson deleted successfully' });
   } catch (error) {
-    console.error('Delete lesson error:', error);
+    logger.error('Delete lesson error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -93,7 +96,7 @@ router.get('/:id', authenticateToken, async (req, res) => {
 
     res.json(lesson.toJSON());
   } catch (error) {
-    console.error('Get lesson error:', error);
+    logger.error('Get lesson error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -117,9 +120,10 @@ router.post('/:id/complete', authenticateToken, authorizeRoles('student'), async
       await enrollment.save();
     }
 
+    logger.info('Lesson completed', { lessonId: req.params.id, userId: req.user.id, progress: enrollment.progress });
     res.json({ message: 'Lesson marked as completed', progress: enrollment.progress });
   } catch (error) {
-    console.error('Complete lesson error:', error);
+    logger.error('Complete lesson error', { error: error.message });
     res.status(500).json({ error: 'Server error' });
   }
 });
